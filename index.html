@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>محرر الصور الاحترافي</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <h1>محرر الصور الاحترافي</h1>
+      <p class="sub">رفع · فلاتر · قص بمقاسات ثابتة · تدوير · حفظ</p>
+    </header>
+
+    <section class="workspace">
+
+      <!-- الشق الأيسر: منطقة الصورة -->
+      <div class="left-panel">
+        <div class="img-wrapper" id="imgWrapper">
+          <!-- طبقة الظلال (vignette) ستُطبّق عبر canvas نهائياً عند الحفظ -->
+          <div class="viewport" id="viewport">
+            <img id="img" alt="الصورة" draggable="false" src="bbbbb.jpg" />
+          </div>
+        </div>
+
+        <div class="controls-row">
+          <label class="upload-btn">
+            رفع صورة
+            <input type="file" id="upload" accept="image/*" />
+          </label>
+
+          <div class="tool-buttons">
+            <button id="rotateLeft" title="تدوير عكس">⟲</button>
+            <button id="rotateRight" title="تدوير">⟳</button>
+            <button id="flipH" title="قلب أفقي">⇋</button>
+            <button id="flipV" title="قلب عمودي">⇵</button>
+          </div>
+        </div>
+
+        <div class="crop-controls">
+          <label>قص بنسبة ثابتة:</label>
+          <div class="ratios">
+            <button class="ratio active" data-ratio="1">1:1</button>
+            <button class="ratio" data-ratio="16/9">16:9</button>
+            <button class="ratio" data-ratio="4/3">4:3</button>
+            <button class="ratio" data-ratio="free">ملء الإطار</button>
+          </div>
+
+          <div class="zoom-row">
+            <label>تكبير</label>
+            <input id="zoom" type="range" min="1" max="3" step="0.01" value="1">
+          </div>
+
+          <p class="hint">اسحب الصورة داخل الإطار للتحديد، واستخدم التكبير لتقريب/ابتعاد.</p>
+        </div>
+      </div>
+
+      <!-- الشق الأيمن: الفلاتر والإعدادات -->
+      <aside class="right-panel">
+        <h2>الفلاتر السريعة</h2>
+        <ul class="filters-list">
+          <li>
+            <label>Saturate</label>
+            <input type="range" id="saturate" min="0" max="200" value="100">
+          </li>
+          <li>
+            <label>Contrast</label>
+            <input type="range" id="contrast" min="0" max="200" value="100">
+          </li>
+          <li>
+            <label>Brightness</label>
+            <input type="range" id="brightness" min="0" max="200" value="100">
+          </li>
+          <li>
+            <label>Sepia</label>
+            <input type="range" id="sepia" min="0" max="100" value="0">
+          </li>
+          <li>
+            <label>Grayscale</label>
+            <input type="range" id="grayscale" min="0" max="1" step="0.01" value="0">
+          </li>
+          <li>
+            <label>Blur (px)</label>
+            <input type="range" id="blur" min="0" max="10" step="0.1" value="0">
+          </li>
+          <li>
+            <label>Hue Rotate (deg)</label>
+            <input type="range" id="hue-rotate" min="0" max="360" value="0">
+          </li>
+          <li>
+            <label>Invert</label>
+            <input type="range" id="invert" min="0" max="1" step="0.01" value="0">
+          </li>
+          <li>
+            <label>Opacity</label>
+            <input type="range" id="opacity" min="0" max="1" step="0.01" value="1">
+          </li>
+
+          <h3>فلاتر متقدمة</h3>
+          <li>
+            <label>Exposure</label>
+            <input type="range" id="exposure" min="-1" max="1" step="0.01" value="0">
+          </li>
+          <li>
+            <label>Temperature</label>
+            <input type="range" id="temperature" min="-50" max="50" step="1" value="0">
+          </li>
+          <li>
+            <label>Tint</label>
+            <input type="range" id="tint" min="-50" max="50" step="1" value="0">
+          </li>
+          <li>
+            <label>Vignette (0-1)</label>
+            <input type="range" id="vignette" min="0" max="1" step="0.01" value="0">
+          </li>
+          <li>
+            <label>Fade (0-1)</label>
+            <input type="range" id="fade" min="0" max="1" step="0.01" value="0">
+          </li>
+        </ul>
+
+        <div class="action-row">
+          <button id="reset">إعادة ضبط</button>
+          <a id="download" class="download-btn">تحميل الصورة</a>
+        </div>
+
+      </aside>
+
+    </section>
+
+    <footer class="foot">
+      <small>Ehab Naser</small>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
